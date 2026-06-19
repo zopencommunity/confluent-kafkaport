@@ -11,7 +11,7 @@
 export ZOPEN_PROJECT_NAME="confluent-kafka"
 export ZOPEN_BUILD_LINE="STABLE"
 export ZOPEN_STABLE_URL="https://github.com/confluentinc/confluent-kafka-python.git"
-export ZOPEN_STABLE_TAG="v2.14.0"
+export ZOPEN_STABLE_TAG="v9"
 export ZOPEN_STABLE_DEPS="check_python grep librdkafka zstd lz4 openssl curl zlib pytest"
 export ZOPEN_DEV_URL=""
 export ZOPEN_DEV_DEPS="check_python grep"
