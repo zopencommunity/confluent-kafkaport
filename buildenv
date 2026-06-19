@@ -1,0 +1,109 @@
+# bump: confluent-kafka-version /ZOPEN_STABLE_TAG="v(.*)"/ https://github.com/confluentinc/confluent-kafka-python.git|semver:*
+# CONFLUENT-KAFKA_VERSION="V.R.M"
+
+###
+### Build control file for the confluent-kafka port
+###
+
+###
+### Required Environment Variables
+###
+export ZOPEN_PROJECT_NAME="confluent-kafka"
+export ZOPEN_BUILD_LINE="STABLE"
+export ZOPEN_STABLE_URL="https://github.com/confluentinc/confluent-kafka-python.git"
+export ZOPEN_STABLE_TAG="v2.14.0"
+export ZOPEN_STABLE_DEPS="check_python grep librdkafka zstd lz4 openssl curl zlib pytest"
+export ZOPEN_DEV_URL=""
+export ZOPEN_DEV_DEPS="check_python grep"
+export ZOPEN_CATEGORIES="development networking"
+export ZOPEN_RUNTIME_DEPS="check_python librdkafka zstd lz4 openssl curl zlib"
+# export ZOPEN_SYSTEM_PREREQ="zos25" # optional system pre-req (default=zos25)
+
+
+###
+### Build settings (Port type: BUILD, Build system: Python)
+###
+### Settings for Python build system (with C extensions)
+### Build, check, install, and env are handled natively by zopen-build
+export ZOPEN_BUILD_SYSTEM="Python"
+export ZOPEN_CHECK="skip"  # Tests require live Kafka cluster; use custom test_confluent_kafka.py for validation
+export ZOPEN_CHECK_OPTS="tests/test_*.py -v"  # Unit tests only (no Kafka required) if enabled
+
+
+###
+### Required user-supplied functions
+###
+
+# zopen_check_results is provided natively by zopen-build for Python
+
+zopen_get_version() {
+  echo "1.0.0" # Modify to echo the version of your tool/library
+}
+
+
+###
+### Custom Build Logic (if applicable)
+###
+
+
+###
+### Optional User-Supplied Hooks (uncomment to use)
+###
+
+#zopen_append_to_env() {
+#  ## This function runs as part of generation of the .env file. The output of the
+#  ## function is appended to .env.
+#}
+#
+#zopen_append_to_setup(){
+#  ## This function runs as part of generation of the setup.sh file. The output of
+#  ## the function is appended to setup.sh.
+#}
+#
+#zopen_append_to_validate_install(){
+#  ## This function runs as part of generation of the install_test.sh file. The
+#  ## output of the function is appended to install_test.sh script.
+#}
+#
+#zopen_install_caveats(){
+#  ## This function is run post install. All stdout messages are captured and
+#  ## added to the metadata.json as installation caveats.
+#}
+#
+#zopen_init(){
+#  ## This function runs after code is downloaded and patched but before the code
+#  ## is built.
+#}
+#
+#zopen_post_buildenv(){
+#  ## This function runs after the 'buildenv' is processed.
+#}
+#
+#zopen_pre_build(){
+#  ## This function runs before the 'make' step of the build is run.
+#}
+#
+#zopen_pre_check(){
+#  ## This function runs before the 'check' step of the build is run.
+#}
+#
+#zopen_pre_configure(){
+#  ## This function runs before the 'configure' step of the build is run.
+#}
+#
+#zopen_pre_install(){
+#  ## This function runs before the 'install' step of the build is run.
+#}
+#
+#zopen_post_install(){
+#  ## This function runs after the 'install' step of the build is run.
+#}
+#
+#zopen_pre_patch(){
+#  ## This function runs before the 'patch' step of the build is run.
+#}
+#
+#zopen_pre_terminate(){
+#  ## This function runs before 'zopen build' terminates.
+#}
+
