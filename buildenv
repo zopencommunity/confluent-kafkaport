@@ -12,7 +12,7 @@ export ZOPEN_PROJECT_NAME="confluent-kafka"
 export ZOPEN_BUILD_LINE="STABLE"
 export ZOPEN_STABLE_URL="https://github.com/confluentinc/confluent-kafka-python.git"
 export ZOPEN_STABLE_TAG="v${CONFLUENT_KAFKA_VERSION}"
-export ZOPEN_STABLE_DEPS="check_python grep librdkafka zstd lz4 openssl curl zlib pytest"
+export ZOPEN_STABLE_DEPS="check_python grep librdkafka zstd lz4 openssl curl zlib"
 export ZOPEN_DEV_URL=""
 export ZOPEN_DEV_DEPS="check_python grep"
 export ZOPEN_CATEGORIES="development networking"
@@ -27,8 +27,6 @@ export ZOPEN_RUNTIME_DEPS="check_python librdkafka zstd lz4 openssl curl zlib"
 ### Build, check, install, and env are handled natively by zopen-build
 export ZOPEN_BUILD_SYSTEM="Python"
 export ZOPEN_CHECK="skip"  # Tests require live Kafka cluster; use custom test_confluent_kafka.py for validation
-export ZOPEN_CHECK_OPTS="tests/test_*.py -v"  # Unit tests only (no Kafka required) if enabled
-
 
 ###
 ### Required user-supplied functions
