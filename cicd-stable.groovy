@@ -7,7 +7,7 @@ node('linux') {
   stage('Build') {
     build job: 'Port-Pipeline', parameters: [
       string(name: 'PORT_GITHUB_REPO', value: 'https://github.com/zopencommunity/confluent-kafkaport.git'),
-      string(name: 'PORT_DESCRIPTION', value: 'Confluent"s Python client for Apache Kafka'),
+      string(name: 'PORT_DESCRIPTION', value: 'Confluent"s Python Client for Apache Kafka'),
       string(name: 'BUILD_LINE', value: 'STABLE'),
       booleanParam(name: 'PUBLISH_PYTHON_WHEEL', value: true)
     ]

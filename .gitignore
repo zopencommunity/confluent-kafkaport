@@ -8,4 +8,5 @@ install/
 # Ignore source directories created by zopen-build
 confluent_kafka-*/
 confluent_kafka/
+confluent-kafka-python-*/
 confluent-kafka-python/

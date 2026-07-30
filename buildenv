@@ -1,5 +1,5 @@
-# bump: confluent-kafka-version /ZOPEN_STABLE_TAG="v(.*)"/ https://github.com/confluentinc/confluent-kafka-python.git|semver:*
-# CONFLUENT-KAFKA_VERSION="V.R.M"
+# bump: confluent-kafka-version /CONFLUENT_KAFKA_VERSION="(.*)"/ https://github.com/confluentinc/confluent-kafka-python.git|semver:*
+CONFLUENT_KAFKA_VERSION="2.14.0"
 
 ###
 ### Build control file for the confluent-kafka port
@@ -11,7 +11,7 @@
 export ZOPEN_PROJECT_NAME="confluent-kafka"
 export ZOPEN_BUILD_LINE="STABLE"
 export ZOPEN_STABLE_URL="https://github.com/confluentinc/confluent-kafka-python.git"
-export ZOPEN_STABLE_TAG="v2.14.0"
+export ZOPEN_STABLE_TAG="v${CONFLUENT_KAFKA_VERSION}"
 export ZOPEN_STABLE_DEPS="check_python grep librdkafka zstd lz4 openssl curl zlib pytest"
 export ZOPEN_DEV_URL=""
 export ZOPEN_DEV_DEPS="check_python grep"
@@ -37,7 +37,7 @@ export ZOPEN_CHECK_OPTS="tests/test_*.py -v"  # Unit tests only (no Kafka requir
 # zopen_check_results is provided natively by zopen-build for Python
 
 zopen_get_version() {
-  echo "1.0.0" # Modify to echo the version of your tool/library
+  echo "$CONFLUENT_KAFKA_VERSION"
 }
 
 
